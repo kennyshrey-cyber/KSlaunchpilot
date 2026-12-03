@@ -25,7 +25,7 @@ const photos = hasImage('lp-about-shrey') && hasImage('lp-about-kenny');
         <span style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#355C63;font-weight:500">Website Design, Development &amp; UX</span>
       </div>
       <p style="margin:0;font-size:15px;line-height:1.7;max-width:520px">Shrey leads website strategy, UX, design and development. He works across Wix Studio, WordPress and custom code, and handles the CMS, backend and integration work behind each build.</p>
-      <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;font-size:13px"><li style="border:1px solid #B7A89B;padding:6px 12px">Wix Studio &amp; Velo</li><li style="border:1px solid #B7A89B;padding:6px 12px">WordPress &amp; Elementor</li><li style="border:1px solid #B7A89B;padding:6px 12px">Custom PHP &amp; ACF</li><li style="border:1px solid #B7A89B;padding:6px 12px">HTML, CSS &amp; JavaScript</li><li style="border:1px solid #B7A89B;padding:6px 12px">Integrations</li></ul>
+      <ul class="specialties"><li>Wix Studio &amp; Velo</li><li>WordPress &amp; Elementor</li><li>Custom PHP &amp; ACF</li><li>HTML, CSS &amp; JavaScript</li><li>Integrations</li></ul>
     </article>
     
     <article data-reveal style="display:flex;flex-direction:column;gap:20px">
@@ -35,7 +35,7 @@ const photos = hasImage('lp-about-shrey') && hasImage('lp-about-kenny');
         <span style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#7A5C49;font-weight:500">Digital Marketing &amp; Strategy</span>
       </div>
       <p style="margin:0;font-size:15px;line-height:1.7;max-width:520px">Kenny leads marketing strategy, positioning and content direction. Kenny works out who the website is for and what it needs to say, then plans the marketing that brings people to it after launch.</p>
-      <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;font-size:13px"><li style="border:1px solid #B7A89B;padding:6px 12px">Marketing strategy</li><li style="border:1px solid #B7A89B;padding:6px 12px">Positioning</li><li style="border:1px solid #B7A89B;padding:6px 12px">Content direction</li><li style="border:1px solid #B7A89B;padding:6px 12px">Conversion strategy</li><li style="border:1px solid #B7A89B;padding:6px 12px">SEO foundations</li></ul>
+      <ul class="specialties"><li>Marketing strategy</li><li>Positioning</li><li>Content direction</li><li>Conversion strategy</li><li>SEO foundations</li></ul>
     </article>
   </div>
 </section>
@@ -64,14 +64,36 @@ const photos = hasImage('lp-about-shrey') && hasImage('lp-about-kenny');
 
 <style>
   .portrait {
-    width: min(100%, 520px);
-    aspect-ratio: 4 / 5;
+    width: min(100%, 340px);
+    aspect-ratio: 1;
     overflow: hidden;
+    position: relative;
+    filter: grayscale(1);
   }
-
-  /* Frame the supplied headshot inside its embedded circular border. */
+  .portrait--kenny {
+    background: linear-gradient(105deg, #c3858a, #ae696c);
+  }
+  /* Mask only the baked-in rim. Anchor the original at the top to retain headroom. */
   .portrait--kenny :global(img) {
-    transform: scale(1.44);
-    transform-origin: 50% 34%;
+    position: absolute;
+    top: 0;
+    left: -12.5%;
+    width: 125%;
+    height: auto;
+    mask-image: radial-gradient(circle closest-side, black 96%, transparent 97.5%);
+  }
+  .specialties {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    color: #595650;
+  }
+  .specialties li:not(:last-child)::after {
+    content: "·";
+    margin-inline: 0.55em;
   }
 </style>
