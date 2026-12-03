@@ -29,7 +29,7 @@ const photos = hasImage('lp-about-shrey') && hasImage('lp-about-kenny');
     </article>
     
     <article data-reveal style="display:flex;flex-direction:column;gap:20px">
-      {photos && <div class="portrait"><ImageSlot id="lp-about-kenny" /></div>}
+      {photos && <div class="portrait portrait--kenny"><ImageSlot id="lp-about-kenny" /></div>}
       <div style="display:flex;flex-direction:column;gap:10px">
         <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(38px,4vw,54px);line-height:1">Kenny</h2>
         <span style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#7A5C49;font-weight:500">Digital Marketing &amp; Strategy</span>
@@ -64,12 +64,14 @@ const photos = hasImage('lp-about-shrey') && hasImage('lp-about-kenny');
 
 <style>
   .portrait {
-    width: 200px;
-    aspect-ratio: 1;
-    border-radius: 50%;
+    width: min(100%, 520px);
+    aspect-ratio: 4 / 5;
     overflow: hidden;
   }
-  @media (max-width: 600px) {
-    .portrait { width: 144px; }
+
+  /* Frame the supplied headshot inside its embedded circular border. */
+  .portrait--kenny :global(img) {
+    transform: scale(1.44);
+    transform-origin: 50% 34%;
   }
 </style>
