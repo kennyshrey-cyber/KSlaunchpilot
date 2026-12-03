@@ -71,7 +71,7 @@ const photos = hasImage('lp-about-shrey') && hasImage('lp-about-kenny');
     filter: grayscale(1);
   }
   .portrait--kenny {
-    background: linear-gradient(105deg, #c3858a, #ae696c);
+    background: linear-gradient(65deg, #c8878c 0%, #b97478 38%, #ad6669 65%, #ab6162 85%);
   }
   /* Mask only the baked-in rim. Anchor the original at the top to retain headroom. */
   .portrait--kenny :global(img) {
@@ -80,7 +80,7 @@ const photos = hasImage('lp-about-shrey') && hasImage('lp-about-kenny');
     left: -12.5%;
     width: 125%;
     height: auto;
-    mask-image: radial-gradient(circle closest-side, black 96%, transparent 97.5%);
+    mask-image: radial-gradient(circle closest-side, black 90%, transparent 97.5%);
   }
   .specialties {
     display: flex;
