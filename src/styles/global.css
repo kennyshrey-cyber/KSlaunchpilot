@@ -252,18 +252,16 @@ body {
   }
 }
 
-/* Services list: the design's four-column row is restacked on small screens
-   (number · title · owner on one line, description below) so text never overlaps. */
+/* Stack each service description beneath its title on small screens. */
 @media (max-width: 719.98px) {
   .svc-row {
-    grid-template-columns: 32px minmax(0, 1fr) auto !important;
-    grid-template-areas: 'num title owner' '. desc desc';
+    grid-template-columns: 32px minmax(0, 1fr) !important;
+    grid-template-areas: 'num title' '. desc';
     gap: 12px 16px !important;
   }
   .svc-row > :nth-child(1) { grid-area: num; }
   .svc-row > :nth-child(2) { grid-area: title; }
   .svc-row > :nth-child(3) { grid-area: desc; }
-  .svc-row > :nth-child(4) { grid-area: owner; }
 }
 
 /* Launch-edition website visuals: keep the top of the page (logo and navigation) in view when cropped. */

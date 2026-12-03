@@ -4,6 +4,7 @@
  * Content is fully visible without JavaScript; these are progressive enhancements.
  */
 const MOBILE = window.matchMedia('(max-width: 859.98px)');
+const NARROW_PHONE = window.matchMedia('(max-width: 359.98px)');
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ---------- Mobile menu ---------- */
@@ -39,15 +40,15 @@ document.addEventListener('click', (e) => {
 });
 MOBILE.addEventListener('change', (e) => {
   if (!e.matches && menuOpen()) setMenu(false);
-  updateSticky();
 });
+NARROW_PHONE.addEventListener('change', updateSticky);
 
-/* ---------- Sticky mobile CTA (design: below 860px, after 520px of scroll) ---------- */
+/* ---------- Sticky mobile CTA (only when the header action is hidden) ---------- */
 const sticky = document.querySelector<HTMLElement>('[data-sticky-cta]');
 
 function updateSticky(): void {
   if (!sticky) return;
-  sticky.hidden = !(MOBILE.matches && window.scrollY > 520 && !menuOpen());
+  sticky.hidden = !(NARROW_PHONE.matches && window.scrollY > 520 && !menuOpen());
 }
 window.addEventListener('scroll', updateSticky, { passive: true });
 updateSticky();

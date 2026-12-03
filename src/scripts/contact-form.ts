@@ -11,7 +11,7 @@ if (root && form) {
   const errorText = form.querySelector<HTMLElement>('[data-form-error-text]')!;
   const success = root.querySelector<HTMLElement>('[data-form-success]')!;
   const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-  const submitLabel = submit.textContent ?? 'Start My Project';
+  const submitLabel = submit.textContent ?? 'Send project enquiry';
 
   // Custom messages replace the browser's bubbles once JavaScript is running.
   form.noValidate = true;
@@ -108,9 +108,8 @@ if (root && form) {
       if (!(await send())) throw new Error('Form service rejected the submission');
       form.hidden = true;
       success.hidden = false;
-      root.scrollIntoView({ block: 'start' });
-      window.scrollTo({ top: 0 });
       success.focus({ preventScroll: true });
+      success.scrollIntoView({ block: 'center' });
     } catch {
       fail("Something went wrong and your details weren't sent.");
     } finally {

@@ -39,7 +39,7 @@ const optional = '<span style="font-weight:400;color:#7A5C49"> (optional)</span>
         <span class="field-error" id="err-email" hidden>Please enter a valid email address.</span>
       </label>
       <label style={labelStyle}>
-        Business / Company
+        <span>Business or company<Fragment set:html={optional} /></span>
         <input name="company" autocomplete="organization" style={inputStyle} />
       </label>
       <label style={labelStyle}>
@@ -119,9 +119,8 @@ const optional = '<span style="font-weight:400;color:#7A5C49"> (optional)</span>
         type="submit"
         class="hv-722fc5"
         style="margin-top:20px;background:#355C63;color:#F7F4EF;border:none;padding:17px 32px;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit"
-        >Start My Project</button
+        >Send project enquiry</button
       >
-      <span style="margin-top:20px;font-size:13px;color:#5A6851">Takes about a minute.</span>
     </div>
   </form>
 
@@ -131,8 +130,8 @@ const optional = '<span style="font-weight:400;color:#7A5C49"> (optional)</span>
     tabindex="-1"
     style="display:flex;flex-direction:column;gap:14px;padding:clamp(28px,4vw,48px);background:#FFFFFF;border:1px solid #D7D3CF;outline:none"
   >
-    <p style="margin:0;font-family:'Cormorant Garamond',serif;font-size:40px;line-height:1.05">Got it. Your project is cleared for takeoff.</p>
-    <p style="margin:0;font-size:15px;line-height:1.65">We'll get back to you in a jiffy.</p>
+    <p style="margin:0;font-family:'Cormorant Garamond',serif;font-size:40px;line-height:1.05">Thanks for telling us about your project.</p>
+    <p style="margin:0;font-size:15px;line-height:1.65">We’ve received your enquiry. Our team will review the details and reply by email.</p>
   </div>
 </div>
 
