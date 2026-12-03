@@ -278,6 +278,20 @@ const BUILD_TYPES = [
   )
 }
 
+<section class="client-feedback" id="client-feedback" aria-labelledby="feedback-heading">
+  <header>
+    <h2 id="feedback-heading">What clients appreciated</h2>
+    <p>Highlights from five-star client feedback, summarized by our team.</p>
+  </header>
+  <dl>
+    <dt>Ella</dt><dd>Shrey stayed involved through the final details of the project.</dd>
+    <dt>Luigi</dt><dd>Clear updates from Shrey made it easy to follow the work and ask questions.</dd>
+    <dt>Christel</dt><dd>Shrey listened to what Christel wanted and worked through the details of the website with her.</dd>
+    <dt>Krystal</dt><dd>Kenny understood the business and shaped the marketing around its voice.</dd>
+    <dt>Paris</dt><dd>Paris reported improved search visibility after the SEO work.</dd>
+  </dl>
+</section>
+
 <section data-surface="dark" id="process" style="background:#355C63;color:#F7F4EF;scroll-margin-top:60px">
   <div style="max-width:1360px;margin:0 auto;padding:clamp(80px,10vw,128px) clamp(20px,4vw,48px)">
     <div data-reveal style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,64px)">
@@ -307,3 +321,33 @@ const BUILD_TYPES = [
 </section>
 
 </BaseLayout>
+
+<style>
+  .client-feedback {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: clamp(48px, 7vw, 96px) clamp(20px, 4vw, 48px);
+    border-top: 1px solid #d7d3cf;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 32px clamp(32px, 6vw, 88px);
+  }
+  .client-feedback h2 {
+    margin: 0;
+    font: 400 clamp(36px, 4vw, 56px)/1.05 'Cormorant Garamond', serif;
+  }
+  .client-feedback p, .client-feedback dd { line-height: 1.6; }
+  .client-feedback dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-content: start;
+    gap: 0 18px;
+  }
+  .client-feedback dt, .client-feedback dd {
+    margin: 0;
+    padding: 14px 0;
+    border-top: 1px solid #d7d3cf;
+  }
+  .client-feedback dt { font-weight: 500; }
+</style>
