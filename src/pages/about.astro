@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ImageSlot from '../components/ImageSlot.astro';
+import { CASE_STUDIES } from '../data/caseStudies';
 import { PAGES } from '../data/site';
 
 const team = [
@@ -8,7 +9,7 @@ const team = [
     name: 'Shrey',
     image: 'lp-about-shrey',
     role: 'Website design, development & UX',
-    bio: 'Shrey plans how a website should work, designs the pages and builds them. His work spans Wix Studio, WordPress and custom code, including the systems and integrations that keep a site running behind the scenes.',
+    bio: 'Shrey plans how a website should work, designs the pages and builds them. He also connects the systems behind each build, from content management to custom integrations.',
     specialties: 'Wix Studio & Velo · WordPress & Elementor · Custom PHP & ACF · HTML, CSS & JavaScript',
   },
   {
@@ -16,7 +17,7 @@ const team = [
     image: 'lp-about-kenny',
     role: 'Digital marketing & strategy',
     bio: 'Kenny works out who a website needs to reach and what those people need to hear. She shapes the positioning and content, then plans how customers will find the site after launch.',
-    specialties: 'Marketing strategy · Positioning · Content direction · Conversion strategy · SEO',
+    specialties: 'Positioning · Content direction · Conversion strategy · SEO',
   },
 ];
 ---
@@ -26,12 +27,12 @@ const team = [
     <header class="intro">
       <p class="label">About the studio</p>
       <h1>Shrey &amp; Kenny</h1>
-      <p class="introduction">We’re a web design and digital marketing team based in the Philippines and India. You work directly with us, from the first conversation through launch.</p>
+      <p class="introduction">You’ll work directly with Shrey on your website and with Kenny on your message and marketing. Our studio is based in the Philippines and India.</p>
     </header>
     <section class="profiles" aria-label="Meet the team">
       {team.map((person) => (
         <article>
-          <div class="plate"><ImageSlot id={person.image} /></div>
+          <div class="plate" class:list={{ 'plate--shrey': person.name === 'Shrey' }}><ImageSlot id={person.image} /></div>
           <h2>{person.name}</h2>
           <p class="role">{person.role}</p>
           <p class="bio">{person.bio}</p>
@@ -40,10 +41,13 @@ const team = [
       ))}
     </section>
     <section class="closing">
-      <h2>Working with us</h2>
+      <h2>Inside a project</h2>
       <div>
-        <p>Kenny shapes the message. Shrey brings it into the design and build. Together we connect what your customers need to know with what they come to your site to do.</p>
-        <a href="/contact/">Tell us about your project <span aria-hidden="true">→</span></a>
+        <p>For a jobs and services directory, we gave every listing the same structure. Visitors can search across categories, and the team running the site can add a new category without redesigning a page.</p>
+        <div class="links">
+          <a href={`/work/${CASE_STUDIES[0].slug}/`}>Explore the directory case study <span aria-hidden="true">→</span></a>
+          <a href="/contact/">Tell us about your project <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </section>
   </div>
@@ -60,6 +64,10 @@ const team = [
   .profiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 80px); }
   .plate { height: clamp(180px, 19vw, 230px); display: flex; align-items: end; border-bottom: 1px solid #bcb6aa; }
   .plate :global(img) { display: block; width: auto; max-width: 100%; height: 100%; object-fit: contain; object-position: left bottom; }
+  /* The original portraits have different amounts of transparent space at the shoulders. */
+  .plate--shrey { padding-left: clamp(18px, 2.5vw, 30px); }
+  .plate:not(.plate--shrey) :global(img) { height: 103%; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
   article h2 { margin-top: 20px; font-size: clamp(40px, 4vw, 56px); }
   .role { margin-top: 7px; }
   .bio, .closing p { margin-top: 17px; font-size: 16px; line-height: 1.7; }
