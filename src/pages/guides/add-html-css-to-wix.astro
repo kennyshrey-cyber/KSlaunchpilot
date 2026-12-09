@@ -16,6 +16,21 @@ const HEADLINE = 'How to add your own HTML and CSS to Wix (and keep it editable)
 /** When the Wix details were last checked against Wix's docs. Update it when rechecking or publishing. */
 const CHECKED = { iso: '2026-11-27', label: 'November 2026' };
 
+/** When the Featured projects section was added (the Wix details above were not rechecked then). */
+const UPDATED = { iso: '2026-12-09', label: '9 December 2026' };
+
+/** The single call to action of the Featured projects section: the Code Canvas App Market listing. */
+const FEATURED_CTA = 'https://www.wix.com/app-market/e9d03aaf-9878-455e-9388-4347c192f5cc';
+
+/** Starter card for the Featured projects section. Shown as text, so it never renders as markup. */
+const STARTER_CARD = `<section>
+  <h2>Featured projects</h2>
+  <article>
+    <h3>Harbour House</h3>
+    <p>A seaside identity for an independent guesthouse.</p>
+  </article>
+</section>`;
+
 const codeCanvas = APPS.find((a) => a.slug === 'code-canvas');
 if (!codeCanvas?.marketUrl || !codeCanvas.helpUrl) throw new Error('Guide: Code Canvas needs marketUrl and helpUrl in src/data/apps.ts.');
 const MARKET = codeCanvas.marketUrl;
@@ -153,6 +168,7 @@ const TOC = [
   { href: '#code-canvas', label: 'Code Canvas (our app)' },
   { href: '#which', label: 'Which one should you use?' },
   { href: '#steps', label: 'Step by step with Code Canvas' },
+  { href: '#featured-projects', label: 'Show featured projects from Wix CMS' },
   { href: '#faq', label: 'Frequently asked questions' },
   { href: '#sources', label: 'Sources' },
 ];
@@ -235,7 +251,7 @@ const ROWS: { name: string; href: string; ours?: boolean; cells: string[] }[] = 
             description: page.description,
             inLanguage: 'en',
             datePublished: CHECKED.iso,
-            dateModified: CHECKED.iso,
+            dateModified: UPDATED.iso,
             mainEntityOfPage: canonical,
             image: new URL('/og-image.png', site).href,
             author: { '@type': 'Organization', '@id': new URL('/#organization', site).href, name: SITE.name, url: site.href },
@@ -270,7 +286,7 @@ const ROWS: { name: string; href: string; ours?: boolean; cells: string[] }[] = 
       <p>You have a section in HTML and CSS. Claude or ChatGPT wrote it, a designer sent it, or it comes from an old site. Now you want it on your Wix site, and you want to change the words and pictures later without digging back into code.</p>
       <p>Wix offers several ways to add code, and they behave very differently. Below we compare them, say when each one fits, and walk through the route we built for sections you want to keep editing.</p>
     </div>
-    <p class="meta">Wix details checked against Wix's Help Center and developer docs in <time datetime={CHECKED.iso}>{CHECKED.label}</time>.</p>
+    <p class="meta">Wix details checked against Wix's Help Center and developer docs in <time datetime={CHECKED.iso}>{CHECKED.label}</time>. Featured projects section added <time datetime={UPDATED.iso}>{UPDATED.label}</time>.</p>
   </header>
 
   <div class="wrap">
@@ -519,6 +535,30 @@ const ROWS: { name: string; href: string; ours?: boolean; cells: string[] }[] = 
       </li>
     </ol>
     <p class="note">More help: <a href={help('place-widget')} target="_blank" rel="noopener">place the widget<span class="visually-hidden"> (opens in a new tab)</span></a>, <a href={help('edit-content')} target="_blank" rel="noopener">edit text and links<span class="visually-hidden"> (opens in a new tab)</span></a>, <a href={help('responsive-layout')} target="_blank" rel="noopener">fix the mobile layout<span class="visually-hidden"> (opens in a new tab)</span></a> and <a href={help('troubleshoot-missing-section')} target="_blank" rel="noopener">find a missing section<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+  </section>
+
+  <section id="featured-projects" class="wrap block" aria-labelledby="featured-title">
+    <div class="prose">
+      <h2 id="featured-title">Show featured projects from Wix CMS</h2>
+      <p>Give your client one checkbox for deciding which projects appear on your site. They tick Featured in Wix CMS, and the project shows in your custom layout.</p>
+      <div class="plans" role="note" aria-label="Which plan you need">
+        <p><strong>Free:</strong> import the starter card below, edit it and publish it. The Free plan includes one published design per site.</p>
+        <p><strong>Pro:</strong> connecting the card to Wix CMS, including the Featured filter, needs Pro. That is steps 3 and 4 below.</p>
+      </div>
+      <h3>Starter card</h3>
+      <p>Paste this into Code Canvas as a new design.</p>
+      <pre class="code" tabindex="0" aria-label="Starter card HTML"><code set:text={STARTER_CARD} /></pre>
+      <h3>Set it up</h3>
+      <ol class="mini">
+        <li>In Wix CMS, create a <b>Projects</b> collection that visitors can read, with <b>Title</b> (Text), <b>Summary</b> (Text) and <b>Featured</b> (Boolean) fields. Add a few projects and tick <b>Featured</b> on the ones to show. Everything in the collection is public content, so the checkbox only decides placement. It does not protect anything.</li>
+        <li>In <b>Apps → Code Canvas Editor</b>, click <b>New design</b>, paste the card, click <b>Import</b> and then <b>Load into canvas</b>.</li>
+        <li>Select the article that wraps the title and summary. In <b>CMS</b>, click <b>Choose selected card</b> and pick <b>Projects</b> under <b>Collection</b>. Select the heading, choose the text property and the <b>Title</b> field, then click <b>Map selected element</b>. Do the same for the paragraph and <b>Summary</b>.</li>
+        <li>Set <b>Show</b> to <b>List of items</b>. Under the filter, pick the <b>Featured</b> field and <b>True (checked)</b>, then click <b>Apply filter</b>. <b>Preview with CMS data</b> should show only the checked projects.</li>
+        <li>Click <b>Publish changes</b>. In the Wix editor, add <b>Code Canvas</b> from <b>Add Elements → App Widgets</b>, choose your design under <b>Design</b> in its <b>Settings</b>, and click <b>Publish</b> in Wix.</li>
+      </ol>
+      <p>From then on, ticking or unticking <b>Featured</b> in Wix CMS changes which projects appear. Check the live page in a signed-out browser.</p>
+      <p class="featured-cta"><a class="cta-button" href={FEATURED_CTA} target="_blank" rel="noopener">Try the portfolio card on Free<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+    </div>
   </section>
 
   <section id="faq" class="wrap block" aria-labelledby="faq-title">
@@ -934,6 +974,66 @@ const ROWS: { name: string; href: string; ours?: boolean; cells: string[] }[] = 
     font-size: 14px;
     line-height: 1.5;
     color: #6b4f3e;
+  }
+
+  /* Featured projects */
+  .plans {
+    margin: 0 0 8px;
+    border-left: 3px solid #355c63;
+    background: #ffffff;
+    padding: 16px 20px 2px;
+  }
+  .prose .plans p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .prose pre.code {
+    margin: 0 0 20px;
+    padding: 18px 20px;
+    max-width: 100%;
+    overflow-x: auto;
+    background: #151c32;
+    color: #f2f0ff;
+    font-size: 14px;
+    line-height: 1.6;
+    tab-size: 2;
+  }
+  .prose pre.code code {
+    background: none;
+    padding: 0;
+    font-size: inherit;
+    white-space: pre;
+  }
+  .prose pre.code:focus-visible {
+    outline: 2px solid #355c63;
+    outline-offset: 2px;
+  }
+  .prose ol.mini {
+    margin: 0 0 16px;
+    padding-left: 26px;
+  }
+  .prose ol.mini li::marker {
+    color: #355c63;
+    font-weight: 500;
+  }
+  .prose .featured-cta {
+    margin-top: 26px;
+  }
+  .cta-button {
+    display: inline-block;
+    background: #355c63;
+    color: #f7f4ef;
+    padding: 16px 26px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .prose a.cta-button {
+    text-decoration: none;
+  }
+  .cta-button:hover,
+  .cta-button:focus-visible {
+    background: #2a4a50;
   }
 
   /* FAQ and sources */
