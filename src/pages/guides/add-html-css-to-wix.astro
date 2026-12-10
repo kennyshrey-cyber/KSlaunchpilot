@@ -6,6 +6,7 @@
  * them) or claims about search results, speed, rankings or user numbers.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import VideoEmbed from '../../components/VideoEmbed.astro';
 import ImageSlot from '../../components/ImageSlot.astro';
 import { PAGES, SITE } from '../../data/site';
 import { APPS } from '../../data/apps';
@@ -541,6 +542,7 @@ const ROWS: { name: string; href: string; ours?: boolean; cells: string[] }[] = 
     <div class="prose">
       <h2 id="featured-title">Show featured projects from Wix CMS</h2>
       <p>Give your client one checkbox for deciding which projects appear on your site. They tick Featured in Wix CMS, and the project shows in your custom layout.</p>
+      <div class="frame"><VideoEmbed youtubeId="uijDSr00mhY" title="Feature projects on your Wix site with one checkbox" posterId="guide-featured-video" /></div>
       <div class="plans" role="note" aria-label="Which plan you need">
         <p><strong>Free:</strong> import the starter card below, edit it and publish it. The Free plan includes one published design per site.</p>
         <p><strong>Pro:</strong> connecting the card to Wix CMS, including the Featured filter, needs Pro. That is steps 3 and 4 below.</p>
