@@ -52,7 +52,7 @@ export const APPS: AppInfo[] = [
       'Version history, so you can restore an earlier saved version',
     ],
     pricing:
-      'Free plan with developer editing and one published design per site. Pro adds unlimited published designs, Client mode, CMS connections and version history.',
+      'Free plan with all editing, including CMS connections and version history, for one published design per site. Pro adds unlimited published designs and Client mode.',
     iconId: 'app-cc-icon',
     heroImageId: 'app-cc-editor',
     gallery: [

@@ -224,6 +224,12 @@ export const IMAGES: Record<string, ImageEntry> = {
     '4:3',
     GUIDE_NARROW,
   ),
+  'guide-featured-video': guide(
+    'guide-featured-video.jpg',
+    'Video poster: Feature projects with one checkbox. A Featured projects section with Harbour House and Elm Studio cards, made with Wix CMS and Code Canvas.',
+    '16:9',
+    GUIDE_NARROW,
+  ),
   'guide-client': guide(
     'app-code-canvas-client.jpg',
     'Code Canvas Client mode. Left: the developer ticks Lock for client on a heading. Right: the client edit panel for a link, with Label text, Link URL and an Open in new tab option.',
